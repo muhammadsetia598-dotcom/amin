@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Profile | M Al Amin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101710;
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #17251a;
+    border-bottom: 1px solid #8c7846;
+}
+
+.logo {
+    color: #e5c77e;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e5c77e;
+}
+
+/* HERO */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+    linear-gradient(rgba(10,20,10,.78),
+    rgba(10,20,10,.95)),
+    url('AMIN.jfif');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    animation: fadeIn 1.5s ease;
+}
+
+.profile {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 5px solid #e5c77e;
+    object-fit: cover;
+    margin-bottom: 20px;
+    background: #293b29;
+}
+
+.hero h1 {
+    color: #e5c77e;
+    font-size: 55px;
+    letter-spacing: 4px;
+}
+
+.hero h2 {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.hero p {
+    color: #d2d9ce;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #c5a65f;
+    color: #17251a;
+    text-decoration: none;
+    border-radius: 30px;
+    margin-top: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* SECTION */
+section {
+    padding: 75px 10%;
+}
+
+.judul {
+    text-align: center;
+    font-size: 32px;
+    color: #e5c77e;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: #1c2b1e;
+    border: 1px solid #536747;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 22px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #e5c77e;
+}
+
+.card h3 {
+    color: #e5c77e;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #e0e7db;
+    margin: 14px 0;
+    line-height: 1.8;
+}
+
+.label {
+    color: #e5c77e;
+    font-weight: bold;
+}
+
+/* PRESTASI DAN CABANG */
+.athlete-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.athlete-card {
+    text-align: center;
+    background: #1c2b1e;
+    border: 1px solid #68754c;
+    padding: 35px 15px;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.athlete-card:hover {
+    background: #34472f;
+    transform: scale(1.04);
+}
+
+.athlete-card .number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #e5c77e;
+}
+
+.athlete-card h3 {
+    margin-top: 12px;
+}
+
+/* HOBI */
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.hobby {
+    text-align: center;
+    background: #1c2b1e;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #536747;
+}
+
+.hobby div {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.hobby h3 {
+    color: #e5c77e;
+}
+
+/* DREAM */
+.dream {
+    background: linear-gradient(135deg,#30432d,#17251a);
+    border: 1px solid #d6b978;
+    border-radius: 22px;
+    text-align: center;
+    padding: 50px 25px;
+}
+
+.dream .icon {
+    font-size: 65px;
+}
+
+.dream h2 {
+    color: #e5c77e;
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.dream p {
+    color: #e0e7db;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: #090f09;
+    padding: 35px;
+    border-top: 1px solid #536747;
+    color: #c5cdbf;
+}
+
+footer span {
+    color: #e5c77e;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .athlete-grid,
+    .hobby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">M AL AMIN.</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#profil">Profil</a>
+        <a href="#atlet">Atlet</a>
+        <a href="#hobi">Hobi</a>
+        <a href="#impian">Impian</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="hero-content">
+
+        <!-- Ganti foto.jpg dengan foto pribadi -->
+        <img src="al.jfif"
+        alt="Foto M Al Amin"
+        class="profile">
+
+        <h1>M AL AMIN</h1>
+
+        <h2>Atletik</h2>
+
+        <p>
+        DISCIPLINE • HARD WORK • NEVER GIVE UP
+        </p>
+
+        <a href="#profil" class="btn">
+        TENTANG SAYA
+        </a>
+
+    </div>
+</div>
+
+<!-- BIODATA -->
+<section id="profil">
+
+    <h2 class="judul">✦ PROFIL DIRI ✦</h2>
+
+    <div class="card">
+
+        <h3>👤 Identitas Pribadi</h3>
+
+        <p><span class="label">Nama:</span>
+        M Al Amin</p>
+
+        <p><span class="label">Tempat Lahir:</span>
+        Lubuk Pakam</p>
+
+        <p><span class="label">Tanggal Lahir:</span>
+        24 Maret 2009</p>
+
+        <p><span class="label">Status:</span>
+        Pelajar dan Atletik</p>
+
+        <p><span class="label">Daerah:</span>
+        Sumatera Utara</p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🎓 Riwayat Pendidikan</h3>
+
+        <p><span class="label">Sekolah:</span>
+        SMK N SPP ASAHAN</p>
+
+        <p><span class="label">Jurusan:</span>
+        Rekayasa Perangkat Lunak (RPL)</p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>✨ Tentang Saya</h3>
+
+        <p>
+        Perkenalkan, nama saya M Al Amin.
+        Saya merupakan seorang pelajar di SMK N SPP
+        ASAHAN dengan jurusan Rekayasa Perangkat
+        Lunak (RPL).
+
+        Selain memiliki ketertarikan di bidang
+        teknologi dan pemrograman, saya juga
+        memiliki minat serta kemampuan di bidang
+        olahraga atletik, khususnya cabang lari.
+
+        Saya merupakan atlet atletik Sumatera Utara
+        yang menekuni nomor lari 100 meter,
+        400 meter, dan 5 kilometer.
+
+        Saya selalu berusaha meningkatkan
+        kemampuan, kedisiplinan, serta ketahanan
+        fisik untuk mencapai prestasi yang lebih baik.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ATLET -->
+<section id="atlet">
+
+    <h2 class="judul">✦ CABANG ATLETIK ✦</h2>
+
+    <div class="athlete-grid">
+
+        <div class="athlete-card">
+            <div class="number">100 M</div>
+            <h3>LARI SPRINT</h3>
+            <p>Kecepatan dan akselerasi.</p>
+        </div>
+
+        <div class="athlete-card">
+            <div class="number">400 M</div>
+            <h3>LARI SPRINT</h3>
+            <p>Kecepatan dan daya tahan.</p>
+        </div>
+
+        <div class="athlete-card">
+            <div class="number">5 KM</div>
+            <h3>LARI JARAK JAUH</h3>
+            <p>Ketahanan dan konsistensi.</p>
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:25px;text-align:center;">
+        <h3>🏅 ATLETIK SUMATERA UTARA</h3>
+        <p>
+        Berlatih, berjuang, dan terus berkembang
+        untuk membawa nama baik Sumatera Utara
+        di bidang olahraga atletik.
+        </p>
+    </div>
+
+</section>
+
+<!-- HOBI -->
+<section id="hobi">
+
+    <h2 class="judul">✦ HOBI SAYA ✦</h2>
+
+    <div class="hobby-grid">
+
+        <div class="hobby">
+            <div>🏃</div>
+            <h3>LARI</h3>
+            <p>Melatih kecepatan dan stamina.</p>
+        </div>
+
+        <div class="hobby">
+            <div>🏊</div>
+            <h3>RENANG</h3>
+            <p>Menjaga kebugaran tubuh.</p>
+        </div>
+
+        <div class="hobby">
+            <div>💪</div>
+            <h3>BINSIK</h3>
+            <p>Melatih kekuatan dan fisik.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CITA-CITA -->
+<section id="impian">
+
+    <h2 class="judul">✦ MASA DEPAN SAYA ✦</h2>
+
+    <div class="dream">
+
+        <div class="icon">🎖️</div>
+
+        <h2>CALON PRAJURIT TNI AD</h2>
+
+        <p>
+        Salah satu cita-cita terbesar saya adalah
+        menjadi prajurit Tentara Nasional Indonesia
+        Angkatan Darat (TNI AD).
+
+        Saya ingin mengabdikan diri kepada bangsa
+        dan negara, membanggakan kedua orang tua,
+        serta menjadi pribadi yang disiplin,
+        tangguh, bertanggung jawab, dan pantang menyerah.
+
+        Saya percaya bahwa kerja keras,
+        doa, dan kedisiplinan merupakan kunci
+        untuk meraih cita-cita.
+        </p>
+
+        <p style="color:#e5c77e;margin-top:25px;">
+        "BERLATIH HARI INI, BERPRESTASI ESOK HARI!"
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 <span>M AL AMIN</span></p>
+
+    <p>Personal Website | Athlete Profile</p>
+
+    <p>Created with ❤️ HTML & CSS</p>
+
+</footer>
+
+</body>
+</html>
